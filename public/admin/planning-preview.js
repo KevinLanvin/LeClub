@@ -69,15 +69,19 @@ var CSS = [
   '.pe-toolbar button[disabled]{opacity:.6;cursor:wait}',
   '.pe-canvas{transform-origin:top left}',
   '.pe-canvas,.pe-canvas *{box-sizing:border-box;margin:0}',
-  '.pe-courses{width:' + CANVAS_WIDTH + 'px;background-color:#d6e8d0;color:#3e4945;font-family:Poppins,sans-serif;font-size:22px;line-height:normal;display:flex;flex-direction:column;align-items:center;gap:1rem;padding-block:1.5rem;position:relative;overflow:hidden}',
+  '.pe-courses{width:' + CANVAS_WIDTH + 'px;background-color:#d6e8d0;color:#3e4945;font-family:Poppins,sans-serif;font-size:26px;line-height:normal;display:flex;flex-direction:column;align-items:center;gap:2rem;padding-block:2.5rem;position:relative;overflow:hidden}',
   '.pe-courses>*{position:relative;z-index:1}',
   '.pe-courses>.pe-logo{position:absolute;z-index:0;width:90rem;aspect-ratio:calc(884/430);background-color:#224f3c;opacity:.12;-webkit-mask:url(/images/logo-no-text.svg) center/contain no-repeat;mask:url(/images/logo-no-text.svg) center/contain no-repeat}',
   '.pe-courses>.pe-logo-right{top:-10%;right:-55rem;transform:rotate(-30deg)}',
   '.pe-courses>.pe-logo-left{bottom:-20%;left:-60rem;transform:rotate(20deg)}',
-  '.pe-club-logo{display:block;height:6rem;width:auto}',
+  '.pe-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:calc(' + CANVAS_WIDTH + 'px - 6rem)}',
+  '.pe-club-logo{display:block;height:6rem;width:auto;justify-self:start}',
+  '.pe-footer{display:flex;flex-direction:column;align-items:center;gap:.25rem}',
   '.pe-title{display:flex;gap:1rem}',
+  '.pe-important{width:calc(' + CANVAS_WIDTH + 'px - 6rem);padding:1.5rem 2rem;border-radius:24px;background-color:#fff;box-shadow:0 4px 12px 0 rgba(0,0,0,.15);color:#f95900;text-align:center}',
+  '.pe-important p{font-size:1.75rem;font-weight:700;white-space:pre-line}',
   '.pe-title h2{text-align:center;font-family:Jomolhari,serif;font-size:3rem;line-height:3rem;font-weight:400}',
-  '.pe-planning{padding:1rem;border-radius:24px;background-color:#fff;text-align:center;width:calc(' + CANVAS_WIDTH + 'px - 3rem)}',
+  '.pe-planning{padding:1rem;border-radius:24px;background-color:#fff;box-shadow:0 4px 12px 0 rgba(0,0,0,.15);text-align:center;width:calc(' + CANVAS_WIDTH + 'px - 6rem)}',
   '.pe-planning tbody>tr:nth-child(2n){background-color:#fff3dd}',
   '.pe-planning tbody>tr:nth-child(2n+1){background-color:#fffaf1}',
   '.pe-planning td,.pe-planning th{border:2px solid #fff;padding-block:.75rem;padding-inline:.5rem}',
@@ -156,8 +160,12 @@ function buildRows(days) {
           { key: 'course' },
           h(
             'span',
-            { className: 'course-name ' + (COURSE_COLOR[course.courseName] || '') },
-            course.courseName,
+            {
+              className:
+                'course-name ' +
+                (course.customCourseName ? 'neutral' : COURSE_COLOR[course.courseName] || ''),
+            },
+            course.customCourseName || course.courseName,
           ),
         ),
       )
@@ -240,6 +248,7 @@ var PlanningPreview = createClass({
   render: function () {
     var self = this
     var days = sortedDays(this.props.entry)
+    var importantMessage = (this.props.entry.getIn(['data', 'important_message']) || '').trim()
     return h(
       'div',
       null,
@@ -277,18 +286,29 @@ var PlanningPreview = createClass({
             { className: 'pe-courses' },
             h('div', { className: 'pe-logo pe-logo-right', 'aria-hidden': 'true' }),
             h('div', { className: 'pe-logo pe-logo-left', 'aria-hidden': 'true' }),
-            h('img', {
-              className: 'pe-club-logo',
-              src: '/images/logo-club.svg',
-              alt: 'Logo Le Club Téteghem',
-            }),
             h(
               'div',
-              { className: 'pe-title' },
-              h('img', { src: '/icons/header-before.svg', alt: '' }),
-              h('h2', null, 'Le planning des', h('br'), ' prochains cours'),
-              h('img', { src: '/icons/header-after.svg', alt: '' }),
+              { className: 'pe-header' },
+              h('img', {
+                className: 'pe-club-logo',
+                src: '/images/logo-club.svg',
+                alt: 'Logo Le Club Téteghem',
+              }),
+              h(
+                'div',
+                { className: 'pe-title' },
+                h('img', { src: '/icons/header-before.svg', alt: '' }),
+                h('h2', null, 'Le planning des', h('br'), ' prochains cours'),
+                h('img', { src: '/icons/header-after.svg', alt: '' }),
+              ),
             ),
+            importantMessage
+              ? h(
+                  'div',
+                  { className: 'pe-important' },
+                  h('p', null, importantMessage),
+                )
+              : null,
             h(
               'table',
               { className: 'pe-planning' },
@@ -306,8 +326,12 @@ var PlanningPreview = createClass({
               ),
               h('tbody', null, buildRows(days)),
             ),
-            h('p', null, 'Le planning est mis à jour chaque semaine en fonction des moniteurs disponibles.'),
-            h('p', null, '137 Route de Furnes, 59229 Téteghem-Coudekerque-Village'),
+            h(
+              'div',
+              { className: 'pe-footer' },
+              h('p', null, 'Le planning est mis à jour chaque semaine en fonction des moniteurs disponibles.'),
+              h('p', null, '137 Route de Furnes, 59229 Téteghem-Coudekerque-Village'),
+            ),
           ),
         ),
       ),

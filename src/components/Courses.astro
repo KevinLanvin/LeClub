@@ -53,6 +53,14 @@ const courseColor: Record<(typeof coursesValues)[number], string> = {
 	Secrétariat: 'neutral',
 }
 
+// custom (free text) names have no colour of their own
+const displayName = (course: { courseName?: string; customCourseName?: string }) =>
+	course.customCourseName || course.courseName
+const displayColor = (course: { courseName?: string; customCourseName?: string }) =>
+	course.customCourseName ? 'neutral' : courseColor[course.courseName!]
+
+const importantMessage = entries[0].data.important_message
+
 const monitorAvatars = {
 	sandrine: 'monitrice.webp',
 	laurent: 'monitor.webp',
@@ -84,6 +92,13 @@ const monitorAvatars = {
 		<h2>Le planning des<br /> prochains cours</h2>
 		<HeaderAfter />
 	</div>
+	{
+		importantMessage && (
+			<div class='important' role='alert'>
+				<p>{importantMessage}</p>
+			</div>
+		)
+	}
 	<table class='planning'>
 		<thead>
 			<tr>
@@ -106,9 +121,9 @@ const monitorAvatars = {
 						<td>{course.hour_interval}</td>
 						<td>
 							<span
-								class:list={['course-name', courseColor[course.courseName]]}
+								class:list={['course-name', displayColor(course)]}
 							>
-								{course.courseName}
+								{displayName(course)}
 							</span>
 						</td>
 						<td class='monitors'>
@@ -140,8 +155,8 @@ const monitorAvatars = {
 					{courses.map((course) => (
 						<div class='course'>
 							<div>{course.hour_interval}</div>
-							<div class:list={['course-name', courseColor[course.courseName]]}>
-								{course.courseName}
+							<div class:list={['course-name', displayColor(course)]}>
+								{displayName(course)}
 							</div>
 							<div class='monitors'>
 								{/* Avatars hidden until we have everyone's photo
@@ -176,6 +191,7 @@ const monitorAvatars = {
 	@use '../styles/gutters';
 	@use '../styles/borders';
 	@use '../styles/fonts';
+	@use '../styles/shadows';
 
 	.courses {
 		background-color: colors.$main-light;
@@ -217,6 +233,21 @@ const monitorAvatars = {
 				::before {
 					content: url('../icons/header-before.astro');
 				}
+			}
+		}
+		.important {
+			width: gutters.$small-max-width;
+			max-width: 100%;
+			padding: gutters.$normal gutters.$large;
+			border-radius: borders.$radius;
+			background-color: colors.$white;
+			box-shadow: shadows.$card-neutral;
+			color: colors.$accent;
+			text-align: center;
+			p {
+				font-size: fonts.$regular;
+				font-weight: bold;
+				white-space: pre-line;
 			}
 		}
 		.date {
@@ -270,6 +301,7 @@ const monitorAvatars = {
 			padding: gutters.$large;
 			border-radius: borders.$radius;
 			background-color: colors.$white;
+			box-shadow: shadows.$card-neutral;
 			text-align: center;
 			width: gutters.$small-max-width;
 			tbody > tr:nth-child(2n) {
@@ -314,6 +346,12 @@ const monitorAvatars = {
 				bottom: 6%;
 				left: -20rem;
 			}
+			.important {
+				padding: gutters.$normal;
+				p {
+					font-size: fonts.$regular;
+				}
+			}
 			.title h2 {
 				font-size: fonts.$title-mobile;
 				line-height: fonts.$title-mobile;
@@ -327,6 +365,7 @@ const monitorAvatars = {
 				flex-direction: column;
 				border: borders.$button;
 				border-radius: borders.$radius;
+				box-shadow: shadows.$card-neutral;
 				overflow: hidden;
 				.day {
 					display: flex;

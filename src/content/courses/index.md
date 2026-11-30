@@ -1,4 +1,5 @@
 ---
+important_message: ""
 days:
   - date: 2026-11-28
     courses:

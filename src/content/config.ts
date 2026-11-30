@@ -36,16 +36,24 @@ const teachers = [
 const coursesCollection = defineCollection({
   type: "content",
   schema: z.object({
+    // optional important notice, highlighted above the schedule
+    important_message: z.string().trim().optional(),
     // one entry per day with courses (e.g. a Wednesday and a Saturday in the same week)
     days: z.array(
       z.object({
         date: z.coerce.date(),
         courses: z.array(
-          z.object({
-            hour_interval: z.string(),
-            courseName: z.enum(coursesValues),
-            teachers: z.array(z.enum(teachers)),
-          }),
+          z
+            .object({
+              hour_interval: z.string(),
+              courseName: z.enum(coursesValues).optional(),
+              // free text for exceptional courses, takes precedence over courseName
+              customCourseName: z.string().trim().optional(),
+              teachers: z.array(z.enum(teachers)),
+            })
+            .refine((course) => course.courseName || course.customCourseName, {
+              message: "courseName or customCourseName is required",
+            }),
         ),
       }),
     ),
