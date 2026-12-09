@@ -117,6 +117,7 @@ var TEACHER_NAMES = {
   martineD: 'Martine D',
   ghita: 'Ghita',
   anneSophie: 'Anne-Sophie',
+  charlene: 'Charlène',
 }
 
 function teacherName(value) {

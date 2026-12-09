@@ -31,6 +31,7 @@ const teachers = [
   "martineD",
   "ghita",
   "anneSophie",
+  "charlene",
 ] as const;
 
 const coursesCollection = defineCollection({
