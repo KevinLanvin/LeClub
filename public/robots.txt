@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /merci
+
+Sitemap: https://le-club-teteghem.fr/sitemap-index.xml
