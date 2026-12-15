@@ -1,0 +1,177 @@
+---
+---
+
+<section class='legal-notice'>
+	<div class='content'>
+		<div class='card'>
+			<h3>Informations légales</h3>
+			<h1>Mentions <span class='orange'>légales</span></h1>
+
+			<h2>Éditeur du site</h2>
+			<p>
+				Le site « Le Club Téteghem » est édité par l’association
+				<strong>LE CYNOPHILE LUDIQUE ET URBAIN DU BLOOTLAND</strong>,
+				association déclarée régie par la loi du 1er juillet 1901.
+			</p>
+			<ul>
+				<li>
+					Siège social : 45 rue de l’Hôtel de Ville, 59240 Dunkerque
+				</li>
+				<li>
+					Lieu d’activité : 137 Route de Furnes, 59229
+					Téteghem-Coudekerque-Village
+				</li>
+				<li>
+					Contact : via le <a href='/contact'>formulaire de contact</a>
+				</li>
+			</ul>
+
+			<h2>Directrice de la publication</h2>
+			<p>
+				Valérie Pieters, présidente de l’association.
+			</p>
+
+			<h2>Hébergement</h2>
+			<p>
+				Le site est hébergé par Netlify, Inc., 512 2nd Street, Suite 200, San
+				Francisco, CA 94107, États-Unis —
+				<a href='https://www.netlify.com' target='_blank' rel='noopener noreferrer'
+					>www.netlify.com</a
+				>.
+			</p>
+
+			<h2>Conception</h2>
+			<p>Design du site : MGDG.</p>
+
+			<h2>Propriété intellectuelle</h2>
+			<p>
+				L’ensemble des contenus du site (textes, photographies, logos,
+				illustrations) est la propriété de l’association ou de ses auteurs et
+				est protégé par le droit d’auteur. Toute reproduction,
+				représentation ou diffusion, totale ou partielle, sans autorisation
+				écrite préalable est interdite. Le fond de carte de l’itinéraire est
+				issu d’OpenStreetMap (© contributeurs OpenStreetMap).
+			</p>
+
+			<h2>Données personnelles</h2>
+			<p>
+				Les informations saisies dans le formulaire de contact (nom, email,
+				téléphone, informations sur votre chien, message) sont utilisées
+				uniquement pour répondre à votre demande. Elles sont traitées par
+				l’association, ne sont ni vendues ni cédées à des tiers, et sont
+				conservées le temps nécessaire au traitement de votre demande. Le
+				formulaire est transmis via Netlify, sous-traitant technique de
+				l’association.
+			</p>
+			<p>
+				Les inscriptions et paiements en ligne sont réalisés sur la
+				plateforme HelloAsso, qui est responsable du traitement des données
+				qu’elle collecte, selon sa propre politique de confidentialité.
+			</p>
+			<p>
+				Conformément au Règlement général sur la protection des données
+				(RGPD) et à la loi « Informatique et Libertés », vous disposez d’un
+				droit d’accès, de rectification, d’effacement, d’opposition et de
+				limitation du traitement de vos données. Pour l’exercer, écrivez-nous
+				via le <a href='/contact'>formulaire de contact</a> ou par courrier
+				au siège de l’association. Vous pouvez également introduire une
+				réclamation auprès de la CNIL
+				(<a href='https://www.cnil.fr' target='_blank' rel='noopener noreferrer'
+					>www.cnil.fr</a
+				>).
+			</p>
+
+			<h2>Cookies</h2>
+			<p>
+				Ce site ne dépose pas de cookies de suivi ou de publicité et n’utilise
+				pas d’outil de mesure d’audience. Les polices de caractères sont
+				hébergées sur le site lui-même. Les liens vers des sites tiers (Facebook, HelloAsso,
+				etc.) sont soumis à leurs propres conditions.
+			</p>
+
+			<h2>Responsabilité</h2>
+			<p>
+				L’association s’efforce de fournir des informations exactes et à jour
+				(horaires, tarifs, activités) mais ne peut garantir l’absence
+				d’erreurs. Les horaires et tarifs peuvent évoluer ; en cas de doute,
+				contactez-nous avant de venir. L’association décline toute
+				responsabilité quant au contenu des sites tiers vers lesquels le site
+				renvoie.
+			</p>
+		</div>
+	</div>
+</section>
+
+<style lang='scss' scoped>
+	@use '../styles/colors';
+	@use '../styles/gutters';
+	@use '../styles/borders';
+	@use '../styles/shadows';
+	@use '../styles/fonts';
+
+	.legal-notice {
+		width: 100%;
+		padding: gutters.$extra-extra-large 0;
+		color: colors.$text;
+		.content {
+			max-width: gutters.$small-max-width;
+			margin: auto;
+		}
+		.card {
+			background: colors.$white;
+			padding: gutters.$extra-large;
+			border-radius: borders.$radius;
+			box-shadow: shadows.$card;
+			display: flex;
+			flex-direction: column;
+			gap: gutters.$normal;
+			h3 {
+				text-transform: uppercase;
+				font-size: fonts.$regular;
+				font-weight: 300;
+				font-family: Poppins;
+			}
+			h1 {
+				color: colors.$main;
+				font-family: fonts.$family-title;
+				font-weight: 400;
+				font-size: fonts.$title;
+				line-height: fonts.$title;
+				.orange {
+					color: colors.$accent;
+				}
+			}
+			h2 {
+				color: colors.$main;
+				font-family: fonts.$family-title;
+				font-weight: 400;
+				font-size: fonts.$subtitle;
+				margin-top: gutters.$normal;
+			}
+			ul {
+				display: flex;
+				flex-direction: column;
+				gap: gutters.$small;
+				padding-left: gutters.$large;
+				list-style: disc;
+			}
+			a {
+				color: colors.$accent-lighter;
+				text-decoration: underline;
+			}
+		}
+	}
+
+	@media (max-width: 1440px) {
+		.legal-notice {
+			padding: gutters.$extra-large gutters.$normal;
+			.card {
+				padding: gutters.$large;
+				h1 {
+					font-size: fonts.$title-mobile;
+					line-height: fonts.$title-mobile;
+				}
+			}
+		}
+	}
+</style>

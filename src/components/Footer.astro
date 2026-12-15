@@ -34,7 +34,7 @@ import Facebook from '../icons/facebook.astro'
 				href='https://ofblueridgemountains.chiens-de-france.com/berger-australien'
 				target='_blank'
 				rel='noopener noreferrer'
-				>Élevage de Bergers Australiens Blue Ridge Mountain</a
+				>Élevage de Bergers Australiens Of Blue Ridge Mountains</a
 			>
 		</div>
 		<div class='address'>
@@ -43,7 +43,10 @@ import Facebook from '../icons/facebook.astro'
 			<p>Le samedi de 9h30 à 16h</p>
 		</div>
 	</div>
-	<p class='copyright'>Copyright © Design fait avec ♥ par MGDG</p>
+	<p class='copyright'>
+		Copyright © Design fait avec ♥ par MGDG ·
+		<a href='/mentions-legales'>Mentions légales</a>
+	</p>
 </footer>
 
 <style scoped lang='scss'>
@@ -112,6 +115,9 @@ import Facebook from '../icons/facebook.astro'
 			width: gutters.$small-max-width;
 			padding-top: gutters.$normal;
 			border-top: 1px solid colors.$white;
+			a {
+				text-decoration: underline;
+			}
 		}
 	}
 

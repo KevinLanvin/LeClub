@@ -10,8 +10,8 @@ Marketing site for a dog-training club ("club canin") in Téteghem, France. Buil
 - **Netlify Identity + Netlify CMS** for editing the courses schedule (`public/admin/`)
 - No JS framework (React/Vue/etc.) — interactivity is plain `<script>` (e.g. the mobile
   hamburger menu in `Header.astro`) or pure CSS.
-- Fonts: `Jomolhari` (titles) and `Poppins` (body), loaded via Google Fonts in
-  `MainLayout.astro`.
+- Fonts: `Jomolhari` (titles) and `Poppins` (body), **self-hosted** as latin-subset WOFF2 in
+  `public/fonts/` (`@font-face` rules in `main.scss`, preload in `MainLayout.astro`). No Google Fonts request.
 
 Dev commands: `npm run dev` (astro dev), `npm run build`, `npm run preview`.
 
