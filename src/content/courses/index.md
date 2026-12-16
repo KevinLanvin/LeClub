@@ -77,4 +77,10 @@ days:
           - laurent
         hour_interval: 14h30 - 15h30
         courseName: 6 mois et +
+  - date: 2026-12-30
+    courses:
+      - teachers:
+          - christophe
+        hour_interval: 14h30 - 15h30
+        customCourseName: Tous niveaux (inscription sur facebook)
 ---
