@@ -1,9 +1,11 @@
 ---
-important_message: >-
-  Attention, samedi 26 décembre nous serons en effectif réduit, il n'y aura
-  cours que l'après midi. 
+important_message: >
+  - Le cours CSAU est accessible sous conditions merci de demander aux
+  moniteurs.
 
-  Les intermédiaires peuvent s'intégrer au cours des +6mois.
+  - Les cours "Tous niveaux" ne sont accessibles que pour les chiens d'au moins 4 mois.
+
+  - Attention, samedi 26 décembre nous serons en effectif réduit, il n'y aura cours que l'après midi. Les intermédiaires pourront s'intégrer au cours des +6mois.
 days:
   - date: 2026-12-19
     courses:
