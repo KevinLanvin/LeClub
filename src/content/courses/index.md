@@ -1,32 +1,11 @@
 ---
-important_message: >
-  - Le cours CSAU est accessible sous conditions merci de demander aux
-  moniteurs.
+important_message: >-
+  Les cours "Tous niveaux" ne sont accessibles que pour les chiens d'au moins 4
+  mois.
 
-  - Les cours "Tous niveaux" ne sont accessibles que pour les chiens d'au moins 4 mois.
 
-  - ATTENTION Samedi 26 Décembre il n'y a cours que l'après midi !
+  -> Samedi 2 Janvier les intermédiaires peuvent aller dans le cours des +de6mois
 days:
-  - date: 2026-12-26
-    courses:
-      - teachers:
-          - lena
-        hour_interval: 14h - 14h30
-        courseName: Secrétariat
-      - teachers:
-          - lena
-        hour_interval: 14h30 - 15h30
-        courseName: 2 - 4 mois
-      - teachers:
-          - nathalie
-          - anneSophie
-        hour_interval: 14h30 - 15h30
-        courseName: 4 - 6 mois
-      - teachers:
-          - anthony
-          - laurent
-        hour_interval: 14h30 - 15h30
-        courseName: 6 mois et +
   - date: 2026-12-30
     courses:
       - teachers:
@@ -64,8 +43,4 @@ days:
           - laurent
         hour_interval: 14h30 - 15h30
         courseName: 6 mois et +
-      - teachers:
-          - anthony
-        hour_interval: 14h30 - 15h30
-        courseName: Intermédiaire
 ---
