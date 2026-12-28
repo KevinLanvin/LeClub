@@ -43,4 +43,8 @@ days:
           - laurent
         hour_interval: 14h30 - 15h30
         courseName: 6 mois et +
+      - teachers:
+          - anthony
+        hour_interval: 14h30 - 15h30
+        courseName: Intermédiaire
 ---
