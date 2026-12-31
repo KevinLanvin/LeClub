@@ -4,7 +4,7 @@ important_message: >-
   mois.
 
 
-  -> Samedi 9 Janvier la quasi totalité des moniteurs est en formation secourisme canin, d'ou le peu de cours proposés, merci de votre compréhension.
+  -> Samedi 9 Janvier la quasi totalité des moniteurs est en formation secourisme canin, d'ou le peu de cours proposés (matin uniquement), merci de votre compréhension.
 days:
   - date: 2027-01-06
     courses:
